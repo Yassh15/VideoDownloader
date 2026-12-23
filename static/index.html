@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReelDrop — Instagram &amp; YouTube Downloader</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-1" aria-hidden="true"></div>
+  <div class="ambient ambient-2" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Video <span class="gradient-text">Downloader</span></h1>
+      <p class="subtitle">
+        Paste a public Instagram Reel, YouTube Video, or Shorts link to download it as MP4 or MP3.
+      </p>
+    </header>
+
+    <section class="card input-card" aria-label="Video URL input">
+      <form id="fetch-form" novalidate>
+        <label for="reel-url" class="sr-only">Video URL</label>
+        <div class="input-row">
+          <div class="input-wrap">
+            <svg class="link-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <input
+              id="reel-url"
+              type="url"
+              placeholder="Paste Instagram Reel, YouTube Video, or Shorts link…"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <button id="clear-btn" type="button" class="icon-btn hidden" title="Clear link" aria-label="Clear link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+            <button id="paste-btn" type="button" class="paste-btn">Paste</button>
+          </div>
+          <button id="fetch-btn" type="submit" class="primary-btn">
+            <span class="btn-label">Fetch</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <div id="status-box" class="status-box hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="result-card" class="card result-card hidden" aria-label="Video preview and download">
+      <div id="result-grid" class="result-grid">
+        <div id="thumb-wrap" class="thumb-wrap">
+          <img id="thumb-img" alt="Video thumbnail preview" class="thumb-img hidden" />
+          <div id="thumb-fallback" class="thumb-fallback">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <polygon points="10 8 16 12 10 16 10 8"/>
+            </svg>
+            <span>Preview unavailable</span>
+          </div>
+          <span id="duration-badge" class="duration-badge hidden"></span>
+        </div>
+
+        <div class="details-col">
+          <div class="controls-block">
+            <span class="field-label">Format</span>
+            <div class="format-toggle" role="radiogroup" aria-label="Download format">
+              <button
+                type="button"
+                class="format-option active"
+                data-format="mp4"
+                role="radio"
+                aria-checked="true"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="15" height="16" rx="2"/>
+                  <polygon points="17 9 22 6 22 18 17 15 17 9"/>
+                </svg>
+                <span>MP4</span>
+              </button>
+              <button
+                type="button"
+                class="format-option"
+                data-format="mp3"
+                role="radio"
+                aria-checked="false"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <circle cx="18" cy="16" r="3"/>
+                </svg>
+                <span>MP3</span>
+              </button>
+            </div>
+
+            <label for="quality-select" class="field-label quality-label">Quality</label>
+            <select id="quality-select" class="select-input"></select>
+
+            <button id="download-btn" type="button" class="primary-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span class="btn-label">Download MP4</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+
+            <div class="secondary-actions">
+              <button id="reset-btn" type="button" class="text-link">Download another</button>
+            </div>
+          </div>
+
+          <div id="download-status" class="status-box hidden" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
